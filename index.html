@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Language Switch -->
+<div class="lang-switch">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ar')">AR</button>
+</div>
+
+<header class="header">
+<h1 data-en="Sayed Zenhom" data-ar="سيد زينهم">Sayed Zenhom</h1>
+<p data-en="Web Developer" data-ar="مطور ويب">Web Developer</p>
+</header>
+
+<nav class="navbar">
+<a href="#about" data-en="About" data-ar="من أنا">About</a>
+<a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
+<a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+</nav>
+
+<section id="about" class="about">
+<img src="images/profile.jpg">
+<div>
+<h2 data-en="About Me" data-ar="من أنا">About Me</h2>
+<p data-en="I build modern responsive websites using HTML and CSS."
+   data-ar="أقوم ببناء مواقع ويب حديثة ومتجاوبة باستخدام HTML و CSS.">
+I build modern responsive websites using HTML and CSS.
+</p>
+</div>
+</section>
+
+<section id="skills" class="skills">
+<h2 data-en="My Skills" data-ar="مهاراتي">My Skills</h2>
+<div class="skills-container">
+<div class="skill-card">HTML5</div>
+<div class="skill-card">CSS3</div>
+<div class="skill-card">Flexbox</div>
+<div class="skill-card">Responsive Design</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2 data-en="Contact Me" data-ar="تواصل معي">Contact Me</h2>
+<form>
+<input type="text" data-en="Your Name" data-ar="الاسم" placeholder="Your Name">
+<input type="email" data-en="Your Email" data-ar="البريد الإلكتروني" placeholder="Your Email">
+<textarea rows="4" data-en="Message" data-ar="رسالتك" placeholder="Message"></textarea>
+<button data-en="Send" data-ar="إرسال">Send</button>
+</form>
+</section>
+
+<footer class="footer">
+<p>© 2025 Sayed Zenhom</p>
+</footer>
+
+<script>
+function setLang(lang){
+document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.body.style.fontFamily = lang === 'ar' ? 'Cairo' : 'Poppins';
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.textContent = el.getAttribute('data-' + lang);
+});
+}
+</script>
+
+</body>
+</html>
